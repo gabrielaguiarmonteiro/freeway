@@ -2,6 +2,8 @@
 
 Recriação do clássico jogo Freeway, feita em Godot 4 com GDScript.
 
+![Gameplay do Free Way](screenshot.png)
+
 O jogador precisa atravessar a rua desviando dos carros para marcar pontos.
 
 ## Como jogar
