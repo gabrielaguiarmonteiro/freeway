@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://dq0788qljsq4g"]
+
+[ext_resource type="Script" uid="uid://baj7ixey75teo" path="res://Cenas/hud.gd" id="1_1pfdj"]
+[ext_resource type="FontFile" uid="uid://kbhqtnsgfitt" path="res://Material Freeway/PressStart2P-Regular.ttf" id="1_kgovw"]
+
+[node name="HUD" type="CanvasLayer" unique_id=1694643190]
+script = ExtResource("1_1pfdj")
+
+[node name="Placar" type="Label" parent="." unique_id=891828807]
+offset_right = 100.0
+offset_bottom = 60.0
+theme_override_fonts/font = ExtResource("1_kgovw")
+theme_override_font_sizes/font_size = 32
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Placar2" type="Label" parent="." unique_id=554438002]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -80.0
+offset_right = 20.0
+offset_bottom = 60.0
+grow_horizontal = 0
+theme_override_fonts/font = ExtResource("1_kgovw")
+theme_override_font_sizes/font_size = 32
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Mensagem" type="Label" parent="." unique_id=2047680150]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -352.0
+offset_top = -30.0
+offset_right = 352.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_kgovw")
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="." unique_id=977778974]
+offset_left = 500.0
+offset_top = 500.0
+offset_right = 796.0
+offset_bottom = 550.0
+theme_override_fonts/font = ExtResource("1_kgovw")
+theme_override_font_sizes/font_size = 32
+text = "REINICIAR"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

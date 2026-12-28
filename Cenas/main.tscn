@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://cbcclhp1ef43u"]
+
+[ext_resource type="PackedScene" uid="uid://cfguotqy1n38r" path="res://Cenas/player.tscn" id="1_74bqr"]
+[ext_resource type="Texture2D" uid="uid://v6mxxj8xqwpn" path="res://Material Freeway/wallpaperfreeway.png" id="1_ruij7"]
+[ext_resource type="Script" uid="uid://cug567kqhylbb" path="res://Cenas/main.gd" id="1_x6di6"]
+[ext_resource type="PackedScene" uid="uid://c0sffslv3l7kr" path="res://Cenas/linha_chegada.tscn" id="2_ruij7"]
+[ext_resource type="PackedScene" uid="uid://dq0788qljsq4g" path="res://Cenas/hud.tscn" id="4_lb8y5"]
+[ext_resource type="AudioStream" uid="uid://d03fpdb3o2gk8" path="res://Material Freeway/sons/tema.wav" id="4_n00j1"]
+[ext_resource type="AudioStream" uid="uid://8j1aql5ugq73" path="res://Material Freeway/sons/ponto.wav" id="5_x6di6"]
+[ext_resource type="AudioStream" uid="uid://bkykn26brm123" path="res://Material Freeway/sons/ganhou.wav" id="6_btbr3"]
+[ext_resource type="PackedScene" uid="uid://cs74broxil3y5" path="res://Cenas/player_2.tscn" id="9_btbr3"]
+[ext_resource type="FontFile" uid="uid://kbhqtnsgfitt" path="res://Material Freeway/PressStart2P-Regular.ttf" id="9_jjrtw"]
+[ext_resource type="AudioStream" uid="uid://5bmwlcs3iege" path="res://Material Freeway/sons/audiofoxsports.wav.wav" id="11_7yi6i"]
+
+[node name="Main" type="Node" unique_id=1719973494]
+script = ExtResource("1_x6di6")
+
+[node name="Pista" type="Sprite2D" parent="." unique_id=1869203277]
+texture = ExtResource("1_ruij7")
+centered = false
+
+[node name="Player" parent="." unique_id=235652424 instance=ExtResource("1_74bqr")]
+position = Vector2(620, 700)
+collision_mask = 6
+
+[node name="LinhaChegada" parent="." unique_id=395297566 instance=ExtResource("2_ruij7")]
+position = Vector2(640, 64)
+collision_layer = 2
+
+[node name="CarrosRapidos" type="Timer" parent="." unique_id=68926133]
+wait_time = 0.5
+autostart = true
+
+[node name="CarrosLentos" type="Timer" parent="." unique_id=1040518580]
+autostart = true
+
+[node name="AudioTema" type="AudioStreamPlayer2D" parent="." unique_id=1462738791]
+stream = ExtResource("4_n00j1")
+
+[node name="AudioPonto" type="AudioStreamPlayer2D" parent="." unique_id=831362425]
+stream = ExtResource("5_x6di6")
+
+[node name="AudioVitoria" type="AudioStreamPlayer2D" parent="." unique_id=1436646564]
+stream = ExtResource("6_btbr3")
+
+[node name="HUD" parent="." unique_id=1694643190 instance=ExtResource("4_lb8y5")]
+
+[node name="CarrosContrarios" type="Timer" parent="." unique_id=1185020211]
+wait_time = 0.8
+autostart = true
+
+[node name="TempoJogo" type="Timer" parent="." unique_id=1780720127]
+wait_time = 150.0
+one_shot = true
+autostart = true
+
+[node name="TextoTempo" type="Label" parent="." unique_id=1598850711]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 55.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("9_jjrtw")
+theme_override_font_sizes/font_size = 35
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Player2" parent="." unique_id=1723249321 instance=ExtResource("9_btbr3")]
+
+[node name="AudioFoxSports" type="AudioStreamPlayer2D" parent="." unique_id=1913605850]
+stream = ExtResource("11_7yi6i")
+
+[connection signal="pontua" from="Player" to="." method="_on_player_pontua"]
+[connection signal="timeout" from="CarrosRapidos" to="." method="_on_carros_rapidos_timeout"]
+[connection signal="timeout" from="CarrosLentos" to="." method="_on_carros_lentos_timeout"]
+[connection signal="reinicia" from="HUD" to="." method="_on_hud_reinicia"]
+[connection signal="timeout" from="CarrosContrarios" to="." method="_on_carros_contrarios_timeout"]
+[connection signal="timeout" from="TempoJogo" to="." method="_on_tempo_jogo_timeout"]
+[connection signal="pontua_2" from="Player2" to="." method="_on_player_2_pontua_2"]
